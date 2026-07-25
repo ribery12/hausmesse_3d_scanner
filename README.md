@@ -30,6 +30,7 @@ Der gesamte Vorgang wird via Skripte automatisiert.
 Prototypen:
 
 Erste Scanversuche:
+
 ![Pipeline](/pictures/Screenshot_20260725_194358.png)
 
 ## 4. Hardware
