@@ -27,6 +27,11 @@ Ablauf eines Scans:
 Der RaspberryPi macht Fotos oder Videos sehen wir dann, anschließend werden die Fotos von einem Server vearbeitet auf dem Colmap läuft, dort wird die Punktwolke erstellt, diese wird dann an Meshlab übertragen für die Surface Reconstruction. 
 Der gesamte Vorgang wird via Skripte automatisiert.
 
+Prototypen:
+
+Erste Scanversuche:
+![Pipeline](/pictures/Screenshot_20260725_194358.png)
+
 ## 4. Hardware
 
 
