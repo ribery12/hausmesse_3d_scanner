@@ -1,0 +1,20 @@
+#Importieren der Bilder und erstellen einer Szene
+makescene -i /home/hausmesse/Downloads/bilder_mve /home/hausmesse/Downloads/output_mve
+
+# 1. Structure-from-Motion
+sfmrecon /home/hausmesse/Downloads/output_mve
+
+# 2. Multi-View Stereo
+dmrecon -s2 /home/hausmesse/Downloads/output_mve
+
+# 3. Punktwolke erzeugen
+scene2pset -F2 /home/hausmesse/Downloads/output_mve /home/hausmesse/Downloads/output_mve/pset-L2.ply
+
+# 4. Oberflächenrekonstruktion
+fssrecon /home/hausmesse/Downloads/output_mve/pset-L2.ply /home/hausmesse/Downloads/output_mve/surface.ply
+
+# 5. Mesh bereinigen
+meshclean -t10 /home/hausmesse/Downloads/output_mve/surface.ply /home/hausmesse/Downloads/output_mve/surface-clean.ply
+
+# 6. (Optional) Texturierung
+texrecon /home/hausmesse/Downloads/output_mve /home/hausmesse/Downloads/output_mve/surface-clean.ply /home/hausmesse/Downloads/output_mve/textured
