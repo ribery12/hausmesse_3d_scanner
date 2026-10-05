@@ -11,7 +11,7 @@ objp[:,:2] = np.mgrid[0:9,0:6].T.reshape(-1,2)*square_size
 
 object_points = []
 img_points = []
-images = glob.glob("selbst_gemacht/camera_calibration_images/*.jpg")
+images = glob.glob("gitadds/camera_calibration_images/*.jpg")
 
 #Bilder einlesen von den Schachbrettern
 for fname in images:
@@ -26,6 +26,8 @@ for fname in images:
         image_size = (gray.shape[1], gray.shape[0])
 
 retC, cameraMatrix, distCoeffs, rvecs, tvecs = cv.calibrateCamera(object_points, img_points, image_size, None, None)
+
+np.savez("calib.npz", cameraMatrix=cameraMatrix, distCoeffs=distCoeffs, rvecs=rvecs, tvecs=tvecs)
 
 #Completely Optional to Show Predicted and Measured Points in Image
 """
