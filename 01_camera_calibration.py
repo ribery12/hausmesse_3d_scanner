@@ -31,7 +31,7 @@ for fname in images:
 
 retC, cameraMatrix, distCoeffs, rvecs, tvecs = cv.calibrateCamera(object_points, img_points, image_size, None, None)
 
-np.savez("calib.npz", cameraMatrix=cameraMatrix, distCoeffs=distCoeffs, rvecs=rvecs, tvecs=tvecs, objp=objp)
+np.savez("calib.npz", cameraMatrix=cameraMatrix, distCoeffs=distCoeffs, rvecs=rvecs, tvecs=tvecs, objp=objp, )
 
 #Completely Optional to Show Predicted and Measured Points in Image
 """
