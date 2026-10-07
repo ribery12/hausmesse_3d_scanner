@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scanithing – Von der realen Welt zum 3D-Modell</title>
+    <!--
+=====================================================================
+ BAUKASTEN-ANLEITUNG
+ ORDNER neben index.html:  bilder/  modelle/  js/  fonts/ (optional)
+
+ BILD einfügen     -> Datei in bilder/ legen, so benennen wie im
+                      gestrichelten Platzhalter angezeigt.
+ 3D-MODELL einfügen-> .glb in modelle/ legen, dann unten im <script>
+                      in der Liste MODELLE eine Zeile ergänzen.
+ TEXTE ändern      -> im HTML überschreiben (Suche: "TEXT:")
+ FARBEN ändern     -> CSS ganz oben unter ":root"
+ js/model-viewer.min.js einmalig herunterladen:
+ https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js
+=====================================================================
+-->
+    <script type="module" src="js/model-viewer.min.js"></script>
+    <style>
+      /* Schrift lokal. Fehlt die Datei, greift automatisch die Systemschrift. */
+      @font-face {
+        font-family: 'Bricolage Grotesque';
+        src: url('fonts/BricolageGrotesque.woff2') format('woff2');
+        font-weight: 200 800;
+        font-display: swap;
+      }
+
+      :root {
+        --papier: #f2f4f1;
+        --tinte: #10201f;
+        --tinte-weich: #4a5c5a;
+        --akzent: #ff4b1f; /* Variante A: Photogrammetrie */
+        --laser: #1fa38f; /* Variante B: Laserscan */
+        --tiefe: #0d3b3a;
+        --linie: #d3dad7;
+        --hero-bild: url('bilder/hintergrund.jpg');
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 70px;
+      }
+      body {
+        font-family:
+          'Bricolage Grotesque', system-ui, 'Segoe UI', Arial, sans-serif;
+        background: var(--papier);
+        color: var(--tinte);
+        line-height: 1.65;
+        font-size: 1.05rem;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--akzent);
+        outline-offset: 3px;
+      }
+
+      nav {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 10;
+        background: rgba(242, 244, 241, 0.93);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--linie);
+      }
+      nav ul {
+        display: flex;
+        gap: 6px 26px;
+        flex-wrap: wrap;
+        justify-content: center;
+        list-style: none;
+        padding: 14px 20px;
+      }
+      nav a {
+        color: var(--tinte);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      nav a:hover {
+        color: var(--akzent);
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        align-items: end;
+        padding: 120px 6vw 8vh;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(13, 59, 58, 0.35),
+            rgba(8, 30, 30, 0.88)
+          ),
+          var(--hero-bild), linear-gradient(135deg, #0d3b3a, #10201f);
+        background-size: cover;
+        background-position: center;
+      }
+      .hero::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 3px;
+        top: 12%;
+        background: var(--akzent);
+        box-shadow: 0 0 24px 6px rgba(255, 75, 31, 0.55);
+        animation: scan 5s ease-in-out infinite alternate;
+      }
+      @keyframes scan {
+        to {
+          top: 88%;
+        }
+      }
+      .hero h1 {
+        font-size: clamp(3.5rem, 13vw, 10rem);
+        font-weight: 800;
+        line-height: 0.92;
+        letter-spacing: -0.04em;
+      }
+      .hero p {
+        font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+        max-width: 30ch;
+        margin: 22px 0 34px;
+        opacity: 0.92;
+      }
+      .knopf {
+        display: inline-block;
+        background: var(--akzent);
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .knopf:hover {
+        background: #e03d14;
+      }
+
+      section {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 100px 28px;
+      }
+      h2 {
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin-bottom: 22px;
+        max-width: 20ch;
+      }
+      h3 {
+        font-size: 1.25rem;
+        margin-bottom: 8px;
+      }
+      .text {
+        max-width: 62ch;
+        color: var(--tinte-weich);
+      }
+      .text + .text {
+        margin-top: 14px;
+      }
+      .zwei {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .raster {
+        display: grid;
+        gap: 20px;
+        margin-top: 36px;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      .band {
+        background: var(--tiefe);
+        color: #fff;
+      }
+      .band > .innen {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 90px 28px;
+      }
+      .band .text,
+      .band figcaption {
+        color: #b9d0cd;
+      }
+
+      /* Bild- und Modell-Slots */
+      .slot {
+        position: relative;
+        margin: 0;
+      }
+      .slot img,
+      .slot model-viewer {
+        display: block;
+        width: 100%;
+        aspect-ratio: var(--verh, 4/3);
+        object-fit: cover;
+        border-radius: 8px;
+        background: var(--linie);
+      }
+
+      .slot.breit img {
+        object-fit: contain;
+        background: transparent;
+        aspect-ratio: auto;
+        height: auto;
+      }
+      .slot model-viewer {
+        background: radial-gradient(circle at 50% 40%, #fff, #dfe6e3);
+        --progress-bar-color: var(--akzent);
+      }
+      .slot figcaption {
+        font-size: 0.9rem;
+        color: var(--tinte-weich);
+        margin-top: 8px;
+      }
+      .slot.leer img,
+      .slot.leer model-viewer {
+        display: none;
+      }
+      .slot.leer::before {
+        content: 'Datei fehlt:\A ' attr(data-datei);
+        white-space: pre;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        aspect-ratio: var(--verh, 4/3);
+        border: 2px dashed currentColor;
+        border-radius: 8px;
+        color: var(--tinte-weich);
+        background: rgba(16, 32, 31, 0.04);
+        font-weight: 600;
+        padding: 16px;
+      }
+      .band .slot.leer::before {
+        color: #8fb3af;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .breit {
+        --verh: 16/9;
+      }
+
+      /* Varianten */
+      .karten {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 36px;
+      }
+      .karte {
+        background: #fff;
+        border-radius: 10px;
+        padding: 28px;
+        border-top: 6px solid var(--akzent);
+      }
+      .karte.laser {
+        border-top-color: var(--laser);
+      }
+      .karte ul {
+        margin: 12px 0 0 20px;
+        color: var(--tinte-weich);
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 28px 0 8px;
+      }
+      .tabs button {
+        font: inherit;
+        font-weight: 600;
+        padding: 10px 22px;
+        border-radius: 999px;
+        border: 2px solid currentColor;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .tabs button[aria-selected='true'] {
+        background: var(--akzent);
+        border-color: var(--akzent);
+        color: #fff;
+      }
+      .tabs button.l[aria-selected='true'] {
+        background: var(--laser);
+        border-color: var(--laser);
+      }
+      .pipeline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 28px 0;
+        list-style: none;
+      }
+      .pipeline li {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        padding: 10px 16px;
+        font-weight: 600;
+      }
+      .pipeline li:not(:last-child)::after {
+        content: '→';
+        margin-left: 14px;
+        color: var(--akzent);
+      }
+      pre {
+        background: #061a19;
+        color: #d6ece9;
+        padding: 22px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font:
+          0.9rem/1.6 ui-monospace,
+          Consolas,
+          monospace;
+        margin-top: 24px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* Galerie */
+      .filter {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .filter button {
+        font: inherit;
+        font-weight: 600;
+        padding: 8px 20px;
+        border-radius: 999px;
+        border: 2px solid var(--tinte);
+        background: transparent;
+        color: var(--tinte);
+        cursor: pointer;
+      }
+      .filter button[aria-pressed='true'] {
+        background: var(--tinte);
+        color: #fff;
+      }
+      .raster.modelle {
+        grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr));
+      }
+
+      .raster.modelle .slot model-viewer {
+        height: 400px;
+        aspect-ratio: auto;
+      }
+
+      .marke {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 2px 10px;
+        border-radius: 999px;
+        color: #fff;
+        background: var(--akzent);
+        margin-right: 6px;
+      }
+      .marke.laser {
+        background: var(--laser);
+      }
+
+      /* Team */
+      .mitglied .slot {
+        width: 130px;
+        --verh: 1/1;
+        margin-bottom: 14px;
+      }
+      .mitglied .slot img,
+      .mitglied .slot.leer::before {
+        border-radius: 50%;
+      }
+      .mitglied .slot.leer::before {
+        font-size: 0.65rem;
+        padding: 6px;
+      }
+      .mitglied p {
+        color: var(--tinte-weich);
+        font-size: 0.95rem;
+      }
+
+      .stand {
+        background: var(--akzent);
+        color: #fff;
+        border-radius: 12px;
+        padding: clamp(32px, 6vw, 70px);
+        max-width: 1064px;
+        margin: 0 auto;
+      }
+      .stand-wrap {
+        padding: 20px 28px 100px;
+      }
+      .stand p {
+        max-width: 55ch;
+        font-size: 1.15rem;
+      }
+      .github-karte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 26px 28px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
+      .github-karte h3 { margin-bottom: 4px; }
+      .github-knopf { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--tinte); padding: 12px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+      .github-knopf:hover { background: var(--akzent); color: #fff; }
+      
+
+      .ablauf { list-style: none; counter-reset: schritt; margin-top: 36px; max-width: 760px; }
+      .ablauf li { counter-increment: schritt; position: relative; padding: 0 0 32px 72px; }
+      .ablauf li::before { content: counter(schritt); position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--akzent); color: #fff; font-weight: 800; font-size: 1.1rem; display: grid; place-items: center; }
+      .ablauf li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 56px; bottom: 8px; width: 2px; background: rgba(255,255,255,.25); }
+      .ablauf h3 { font-size: 1.2rem; margin-bottom: 4px; }
+      .ablauf p { color: #b9d0cd; }
+      .ablauf.laser li::before { background: var(--laser); }
+      footer {
+        text-align: center;
+        padding: 28px;
+        color: var(--tinte-weich);
+        border-top: 1px solid var(--linie);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 760px) {
+        .zwei {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        section,
+        .band > .innen {
+          padding: 70px 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .hero::after {
+          animation: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#projekt">Projekt</a></li>
+        <li><a href="#varianten">Zwei Varianten</a></li>
+        <li><a href="#technik">Technik</a></li>
+        <li><a href="#modelle">3D-Modelle</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#stand">Stand</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hintergrundbild: bilder/hintergrund.jpg -->
+    <header class="hero">
+      <div>
+        <h1>Scanithing</h1>
+        <p>Von der realen Welt zum digitalen 3D-Modell.</p>
+        <a class="knopf" href="#modelle">Modelle ausprobieren</a>
+      </div>
+    </header>
+
+    <section id="projekt">
+      <div class="zwei">
+        <div>
+          <h2>Ein selbstentwickelter 3D-Scanner</h2>
+          <!-- TEXT: Projektbeschreibung -->
+          <p class="text">
+            Ziel unseres Projektes ist es, einen funktionierenden 3D-Scanner zu
+            entwickeln. Objekte stehen auf einem Drehteller, werden gescannt und
+            anschließend in ein 3D-Modell umgewandelt.
+          </p>
+          <p class="text">
+            Das Modell lässt sich in der Spieleentwicklung einsetzen, für die
+            Herstellung von Ersatzteilen nutzen oder direkt 3D-drucken.
+          </p>
+        </div>
+        <figure class="slot" data-datei="bilder/scan_aufbau.jpeg">
+          <img src="bilder/scan_aufbau.jpeg" alt="Unser Scanner im Einsatz" />
+          <figcaption>
+            Hier ist der erste Prototyp des Scanaufbaus zu sehen
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="varianten" style="padding-top: 0">
+      <h2>Zwei Wege zum 3D-Modell</h2>
+      <p class="text">
+        Wir bieten zwei Scan-Varianten an
+      </p>
+      <div class="karten">
+        <div class="karte">
+          <h3>Variante A: Photogrammetrie</h3>
+          <!-- TEXT -->
+          <p class="text">
+            Eine Kamera fotografiert das Objekt rundherum. Die Software
+            berechnet das Modell aus den Bildern.
+          </p>
+          <ul>
+            <li>Mit Farben und Texturen</li>
+            <li>Schnell aufgebaut</li>
+          </ul>
+        </div>
+        <div class="karte laser">
+          <h3>Variante B: Laserscan</h3>
+          <!-- TEXT -->
+          <p class="text">
+            Ein Laser misst die Form des Objekts direkt. Aus den Messpunkten
+            entsteht das Modell.
+          </p>
+          <ul>
+            <li>Sehr genaue Geometrie</li>
+            <li>Unabhängig von Oberflächenmuster</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNIK mit Umschalter -->
+    <div class="band" id="technik">
+      <div class="innen">
+        <h2>Funktionsweise</h2>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-tab="foto">
+            Photogrammetrie
+          </button>
+          <button role="tab" class="l" aria-selected="false" data-tab="laser">
+            Laserscan
+          </button>
+        </div>
+
+        <!-- VARIANTE A -->
+        <div id="tab-foto">
+          <!-- TEXT -->   
+        <p class="text">
+          Bei der Photogrammetrie berechnet eine Software aus vielen Fotos die Form eines Objekts.
+          Sie erkennt gleiche Punkte in verschiedenen Bildern und bestimmt daraus per Triangulation
+          ihre Position im Raum, ähnlich wie unsere zwei Augen Tiefe sehen.
+        </p>
+
+        <ol class="ablauf">
+          <li>
+            <h3>Aufnehmen</h3>
+            <p>Das Objekt dreht sich auf dem Drehteller, die Kamera fotografiert es rundherum. Die Bilder überlappen sich stark, damit die Software gemeinsame Punkte findet.</p>
+          </li>
+          <li>
+            <h3>Zuordnen</h3>
+            <p>Das Programm RealityScan erkennt markante Punkte in jedem Bild und findet sie in den anderen Bildern wieder.</p>
+          </li>
+          <li>
+            <h3>Berechnen</h3>
+            <p>Aus den Zuordnungen entstehen die Kamerapositionen und eine Punktwolke, die die Form des Objekts zeigt.</p>
+          </li>
+          <li>
+            <h3>Modellieren</h3>
+            <p>Die Punkte werden zu einem Dreiecksnetz verbunden und mit den Farben der Fotos überzogen.</p>
+          </li>
+          <li>
+            <h3>Exportieren</h3>
+            <p>Das fertige Modell speichern wir als STL zum Drucken oder als GLB für die Anzeige auf dieser Seite.</p>
+          </li>
+        </ol>
+          <!---
+            <div class="raster">
+              <figure class="slot" data-datei="bilder/foto-aufbau-1.jpg">
+                <img
+                  src="bilder/foto-aufbau-1.jpg"
+                  alt="Aufbau Photogrammetrie"
+                />
+                <figcaption>Der Aufbau</figcaption>
+              </figure>
+              <figure class="slot" data-datei="bilder/foto-aufbau-2.jpg">
+                <img src="bilder/foto-aufbau-2.jpg" alt="Kamera und Drehteller" />
+                <figcaption>Kamera und Drehteller</figcaption>
+              </figure>
+              <figure class="slot" data-datei="bilder/realityscan.jpg">
+                <img src="bilder/realityscan.jpg" alt="RealityScan" />
+                <figcaption>Berechnung in RealityScan</figcaption>
+              </figure>
+            </div>
+          --->
+          <!--
+          <ul class="pipeline">
+            <li>Drehteller</li>
+            <li>Kamera</li>
+            <li>Bilder</li>
+            <li>RealityScan</li>
+            <li>3D-Modell</li>
+          </ul>
+          --->
+          <figure class="slot breit" data-datei="bilder/pipeline_türkis.svg">
+            <img
+              src="bilder/pipeline_türkis_photo.svg"
+              alt="Pipeline Photogrammetrie"
+            />
+          </figure>
+          <div class="github-karte">
+            <div>
+              <h3>Der Code zum Projekt</h3>
+              <p class="text">Unsere komplette Pipeline findest du als Open Source auf GitHub.</p>
+            </div>
+            <a class="github-knopf" href="https://github.com/ribery12/hausmesse_3d_scanner.git" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              Auf GitHub ansehen
+            </a>
+          </div>
+        </div>
+
+        <!-- VARIANTE B -->
+        <div id="tab-laser" hidden>
+          <!-- TEXT: an euren echten Laser-Aufbau anpassen -->
+        <p class="text">
+          Eine Laserlinie wird auf das Objekt projiziert und von der Kamera erkannt. 
+        </p>
+
+        <ol class="ablauf">
+          <li>
+            <h3>Kalibrierung</h3>
+            <p>Die Kameraparameter, die Laserebene und die Drehachse müssen kalibriert und berechnet werden. Hierfür werden Bilder mit einem Schachbrett gemacht, das später von dem Programm erkannt wird</p>
+          </li>
+          <li>
+            <h3>Aufnehmen</h3>
+            <p>Das Objekt wird auf dem Drehteller aus verschiedenen Winkeln fotografiert. Die Laserlinie wird dabei auf das Objekt projiziert</p>
+          </li>
+          <li>
+            <h3>Berechnen</h3>
+            <p>Mithilfe der Kalibrierungsparameter werden in jedem Bild die 2D Pixel in den 3D Raumm berechnet</p>
+          </li>
+          <li>
+            <h3>Modellieren</h3>
+            <p>Mit der Drehtellerachse und dem bekannten Winkel wird jede Laserlinie zur richtigen Position gedreht. Danach wird aus der Punktwolke ein Mesh erzeugt.</p>
+          </li>
+          <li>
+            <h3>Exportieren</h3>
+            <p>Das fertige Modell speichern wir als PLY zum Drucken oder als GLB für die Anzeige auf dieser Seite.</p>
+          </li>
+        </ol>
+          <!---  
+    <div class="raster">
+      <figure class="slot" data-datei="bilder/laser-aufbau-1.jpg"><img src="bilder/laser-aufbau-1.jpg" alt="Aufbau Laserscan"><figcaption>Der Aufbau</figcaption></figure>
+      <figure class="slot" data-datei="bilder/laser-aufbau-2.jpg"><img src="bilder/laser-aufbau-2.jpg" alt="Laser und Kamera"><figcaption>Laser und Kamera</figcaption></figure>
+      <figure class="slot" data-datei="bilder/laser-punktwolke.jpg"><img src="bilder/laser-punktwolke.jpg" alt="Punktwolke"><figcaption>Die Punktwolke</figcaption></figure>
+    </div>
+  --->
+          <!----
+          <ul class="pipeline">
+            <li>Drehteller</li>
+            <li>Laser + Kamera</li>
+            <li>Punktwolke</li>
+            <li>Mesh</li>
+            <li>3D-Modell</li>
+          </ul>
+        --->
+          <figure class="slot breit" data-datei="bilder/pipeline_türkis_laser.svg">
+            <img src="bilder/pipeline_türkis_laser.svg" alt="Pipeline Laserscan" />
+          </figure>
+          <div class="github-karte">
+            <div>
+              <h3>Der Code zum Projekt</h3>
+              <p class="text">Unsere komplette Pipeline findest du als Open Source auf GitHub.</p>
+            </div>
+            <a class="github-knopf" href="https://github.com/ribery12/hausmesse_3d_scanner.git" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              Auf GitHub ansehen
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D-MODELLE: Galerie wird aus der Liste MODELLE (im Script unten) gebaut -->
+    <section id="modelle">
+      <h2>Fertige 3D-Modelle</h2>
+      <p class="text">
+        Mit der Maus ziehen zum Drehen, mit dem Mausrad zoomen. Auf dem Handy
+        mit einem Finger drehen und mit zwei Fingern zoomen.
+      </p>
+      <div class="filter" id="filter">
+        <button aria-pressed="true" data-f="alle">Alle</button>
+        <button aria-pressed="false" data-f="foto">Photogrammetrie</button>
+        <button aria-pressed="false" data-f="laser">Laserscan</button>
+      </div>
+      <div class="raster modelle" id="galerie"></div>
+    </section>
+
+    <section id="team" style="padding-top: 0">
+      <h2>Unser Team</h2>
+      <div class="raster">
+        <div class="mitglied">
+          <figure class="slot" data-datei="bilder/team-vincent.jpg">
+            <img src="bilder/team-vincent.jpg" alt="Vincent Gebert" />
+          </figure>
+          <h3>Vincent Gebert</h3>
+          <p>3D-Scanning Software &amp; Scripting</p>
+        </div>
+        <div class="mitglied">
+          <figure class="slot" data-datei="bilder/team-sina.jpeg">
+            <img src="bilder/team-sina.jpeg" alt="Sina Händly" />
+          </figure>
+          <h3>Sina Händly</h3>
+          <p>Dokumentation</p>
+        </div>
+        <div class="mitglied">
+          <figure class="slot" data-datei="bilder/team-pascal.jpg">
+            <img src="bilder/team-pascal.jpg" alt="Pascal Pfefferle" />
+          </figure>
+          <h3>Pascal Pfefferle</h3>
+          <p>Versuchsaufbau &amp; Website</p>
+        </div>
+        <div class="mitglied">
+          <figure class="slot" data-datei="bilder/team-lars.jpeg">
+            <img src="bilder/team-lars.jpeg" alt="Lars Riber" />
+          </figure>
+          <h3>Lars Riber</h3>
+          <p>Versuchsaufbau</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stand-wrap" id="stand">
+      <div class="stand">
+        <h2>Besuchen Sie unseren Stand!</h2>
+        <p>
+          Wir zeigen Ihnen beide Scanner live und erklären Hard- und Software,
+          den Scanvorgang und die Erstellung der fertigen 3D-Modelle. Wir freuen
+          uns auf Ihren Besuch!
+        </p>
+      </div>
+    </div>
+
+    <footer>Hausmesse Walter Rathenau Gewerbeschule</footer>
+
+    <script>
+      /* ============ HIER 3D-MODELLE EINTRAGEN ============
+   Eine Zeile pro Modell. Datei (.glb) vorher in modelle/ legen.
+   variante: "foto" (Photogrammetrie) oder "laser" (Laserscan)   */
+      const MODELLE = [
+        {
+          datei: 'modelle/stein.glb',
+          titel: 'Stein:',
+          text: 'Die vielen Details und unebene Textur des Steins sind besonders herausfordernd',
+          variante: 'foto',
+        },
+        {
+          datei: 'modelle/DamagedHelmet.glb',
+          titel: 'Modell 2',
+          text: 'Kurze Beschreibung',
+          variante: 'foto',
+        },
+        {
+          datei: 'modelle/SheenChair.glb',
+          titel: 'Modell 3',
+          text: 'Kurze Beschreibung',
+          variante: 'laser',
+        },
+        {
+          datei: 'modelle/ToyCar.glb',
+          titel: 'Modell 4',
+          text: 'Kurze Beschreibung',
+          variante: 'laser',
+        },
+      ];
+      /* ================================================== */
+
+      const NAMEN = { foto: 'Photogrammetrie', laser: 'Laserscan' };
+      const galerie = document.getElementById('galerie');
+
+      MODELLE.forEach(function (m) {
+        var fig = document.createElement('figure');
+        fig.className = 'slot';
+        fig.dataset.datei = m.datei;
+        fig.dataset.variante = m.variante;
+        var mv = document.createElement('model-viewer');
+        mv.setAttribute('src', m.datei);
+        mv.setAttribute('alt', '3D-Modell: ' + m.titel);
+        mv.setAttribute('camera-controls', '');
+        mv.setAttribute('auto-rotate', '');
+        mv.setAttribute('shadow-intensity', '1');
+        mv.setAttribute('loading', 'lazy');
+        mv.addEventListener('error', function () {
+          fig.classList.add('leer');
+        });
+        var cap = document.createElement('figcaption');
+        cap.innerHTML =
+          '<span class="marke ' +
+          m.variante +
+          '">' +
+          NAMEN[m.variante] +
+          '</span><strong></strong> <span></span>';
+        cap.querySelector('strong').textContent = m.titel;
+        cap.querySelector('span:last-child').textContent = m.text;
+        fig.append(mv, cap);
+        galerie.append(fig);
+      });
+      /* model-viewer.min.js fehlt -> Platzhalter statt leerer Fläche */
+      setTimeout(function () {
+        if (!customElements.get('model-viewer'))
+          galerie.querySelectorAll('.slot').forEach(function (s) {
+            s.dataset.datei = 'js/model-viewer.min.js fehlt';
+            s.classList.add('leer');
+          });
+      }, 2500);
+
+      /* Filter */
+      document.querySelectorAll('#filter button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('#filter button').forEach(function (x) {
+            x.setAttribute('aria-pressed', x === b);
+          });
+          galerie.querySelectorAll('.slot').forEach(function (s) {
+            s.hidden =
+              b.dataset.f !== 'alle' && s.dataset.variante !== b.dataset.f;
+          });
+        });
+      });
+
+      /* Umschalter Photogrammetrie / Laserscan */
+      document.querySelectorAll('[data-tab]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('[data-tab]').forEach(function (x) {
+            x.setAttribute('aria-selected', x === b);
+            document.getElementById('tab-' + x.dataset.tab).hidden = x !== b;
+          });
+        });
+      });
+
+      /* Bild-Slots: fehlt die Datei, bleibt der Platzhalter mit Dateiname */
+      document.querySelectorAll('.slot img').forEach(function (img) {
+        var slot = img.closest('.slot');
+        img.addEventListener('error', function () {
+          slot.classList.add('leer');
+        });
+        img.addEventListener('load', function () {
+          slot.classList.remove('leer');
+        });
+        if (img.complete && !img.naturalWidth) slot.classList.add('leer');
+      });
+    </script>
+  </body>
+</html>

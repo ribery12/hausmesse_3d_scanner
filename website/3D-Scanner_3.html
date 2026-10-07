@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanithing</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #f8fafc;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 20px;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-top: 15px;
+        }
+
+        section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 100px 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2563eb;
+            font-size: 2.2rem;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .bildplatzhalter {
+            height: 450px;
+            border: 3px dashed #2563eb;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2563eb;
+            font-size: 1.2rem;
+            background: #edf4ff;
+        }
+
+        .schritte {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .nummer {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 15px;
+        }
+
+        .technik {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .box ul {
+            padding-left: 20px;
+        }
+
+        .team {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .mitglied {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: #dbeafe;
+            border-radius: 50%;
+            margin: auto;
+            margin-bottom: 15px;
+        }
+
+        .cta {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            text-align: center;
+            border-radius: 20px;
+            padding: 60px;
+        }
+
+        .cta h2 {
+            color: white;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: white;
+        }
+
+        @media(max-width: 768px) {
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .technik {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li>#projektProjekt</a></li>
+        <li>#aufbauAufbau</a></li>
+        <li>#funktionFunktionsweise</a></li>
+        <li>#technikTechnik</a></li>
+        <li>#teamTeam</a></li>
+        <li>#standStand besuchen</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <h1>Scanithing</h1>
+    <p>Von der realen Welt zum digitalen Modell</p>
+</header>
+
+<section id="projekt">
+    <h2>Das Projekt</h2>
+
+    <div class="intro">
+        <p>
+            HIER DIE FINALE PROJEKTBESCHREIBUNG EINFÜGEN.
+            Kurze Erklärung, was euer Ziel war, warum ihr den Scanner gebaut
+            habt und welchen Nutzen die Lösung bietet.
+        </p>
+    </div>
+</section>
+
+<section id="aufbau">
+    <h2>Unser Aufbau</h2>
+
+    <div class="bildplatzhalter">
+        Bild des fertigen 3D-Scanners einfügen
+    </div>
+</section>
+
+<section id="funktion">
+    <h2>So funktioniert unser Scanner</h2>
+
+    <div class="schritte">
+
+        <div class="card">
+            <div class="nummer">01</div>
+            <h3>Bilderfassung</h3>
+            <p>
+                Erklärung der Kameras und wie die Aufnahmen erstellt werden.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="nummer">02</div>
+            <h3>Berechnung</h3>
+            <p>
+                Erklärung der Photogrammetrie und Erstellung des 3D-Modells.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="nummer">03</div>
+            <h3>Export</h3>
+            <p>
+                Beschreibung der fertigen STL-Datei und möglicher Anwendungen.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section id="technik">
+
+    <h2>Verwendete Hardware & Software</h2>
+
+    <div class="technik">
+
+        <div class="box">
+            <h3>Hardware</h3>
+            <ul>
+                <li>Hardware-Komponente</li>
+                <li>Hardware-Komponente</li>
+                <li>Hardware-Komponente</li>
+                <li>Hardware-Komponente</li>
+            </ul>
+        </div>
+
+        <div class="box">
+            <h3>Software</h3>
+            <ul>
+                <li>Software-Komponente</li>
+                <li>Software-Komponente</li>
+                <li>Software-Komponente</li>
+                <li>Software-Komponente</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="team">
+
+    <h2>Unser Team</h2>
+
+    <div class="team">
+
+        <div class="mitglied">
+            <div class="avatar"></div>
+            <h3>Vincent Gebert</h3>
+            <p>3D-Scanning Software & Scripting</p>
+        </div>
+
+        <div class="mitglied">
+            <div class="avatar"></div>
+            <h3>Sina Händly</h3>
+            <p>Dokumentation</p>
+        </div>
+
+        <div class="mitglied">
+            <div class="avatar"></div>
+            <h3>Pascal Pfefferle</h3>
+            <p>Versuchsaufbau & Website</p>
+        </div>
+
+        <div class="mitglied">
+            <div class="avatar"></div>
+            <h3>Lars Riber</h3>
+            <p>Versuchsaufbau</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="stand">
+
+    <div class="cta">
+
+        <h2>Besuchen Sie unseren Stand!</h2>
+
+        <p>
+            Haben wir Ihr Interesse geweckt?
+            Gerne demonstrieren wir Ihnen unseren 3D-Scanner live und erklären
+            Ihnen die verwendete Hard- und Software, den Scanvorgang sowie die
+            Erstellung der fertigen 3D-Modelle.
+            Wir freuen uns auf Ihren Besuch!
+        </p>
+
+    </div>
+
+</section>
+
+<footer>
+    Hausmesse Walter Rathenau Gewerbeschule
+</footer>
+
+</body>
+</html>

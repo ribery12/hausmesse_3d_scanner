@@ -1,0 +1,26 @@
+Projektname: Scanithing
+    Hintergrundbild
+
+Projekbeschreibung:
+    Ziel unseres Projektes ist es einen funktionieren 3D Scanner zu entwickeln, Objekte werden auf einem Drehteller mit einer 
+    Kamera gescant und anschließend in ein 3D Modell umgewandelt, das später in der Spieleentwicklung eingesetzt werden kann, für die 
+    Herstellung von Ersatzteilen verwendet werden kann oder 3D gedruckt werden kann. 
+
+Wie es funktioniert
+    Wie funktioniert 3D Scanning
+
+Bilder vom Aufbau:
+
+    Infografik von der Pipeline
+
+    Bilder einfügen: wie wir scannen
+    Bild von Reality Scan
+    Bilder von fertigen 3D Modellen
+
+
+unsere Pipeline?
+    Code?
+
+
+Mitglieder
+    Bilder der Mitglieder
