@@ -884,7 +884,7 @@
         },
         {
           datei: 'modelle/hai.glb',
-          titel: 'Actionfigur',
+          titel: 'Actionfigur:',
           text: 'Die Scans können so genau werden, dass selbst kleine Rillen auf der Figur erkennbar sind',
           variante: 'foto',
         },
@@ -911,6 +911,8 @@
         });
         if (m.datei === 'modelle/hai.glb') {
           mv.setAttribute('orientation', '190deg 270deg 0deg');
+          mv.setAttribute('camera-orbit', '0deg 75deg 40%');
+          mv.setAttribute('field-of-view', '20deg');
         }
         var cap = document.createElement('figcaption');
         cap.innerHTML =
