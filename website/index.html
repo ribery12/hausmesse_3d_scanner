@@ -880,7 +880,7 @@
           variante: 'foto',
         },
         {
-          datei: 'modelle/DamagedHelmet.glb',
+          datei: 'modelle/hai.glb',
           titel: 'Modell 2',
           text: 'Kurze Beschreibung',
           variante: 'foto',
@@ -918,6 +918,9 @@
         mv.addEventListener('error', function () {
           fig.classList.add('leer');
         });
+        if (m.datei === 'modelle/hai.glb') {
+          mv.setAttribute('orientation', '190deg 270deg 0deg');
+        }
         var cap = document.createElement('figcaption');
         cap.innerHTML =
           '<span class="marke ' +
