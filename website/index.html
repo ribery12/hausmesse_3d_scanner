@@ -19,7 +19,10 @@
  https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js
 =====================================================================
 -->
-    <script type="module" src="js/model-viewer.min.js"></script>
+    <script type="module">
+      import { ModelViewerElement } from './js/model-viewer.min.js';
+      ModelViewerElement.meshoptDecoderLocation = 'js/meshopt_decoder.js';
+    </script>
     <style>
       /* Schrift lokal. Fehlt die Datei, greift automatisch die Systemschrift. */
       @font-face {
@@ -874,7 +877,7 @@
    variante: "foto" (Photogrammetrie) oder "laser" (Laserscan)   */
       const MODELLE = [
         {
-          datei: 'modelle/stein.glb',
+          datei: 'modelle/stein-compressed.glb',
           titel: 'Stein:',
           text: 'Die vielen Details und unebene Textur des Steins sind besonders herausfordernd',
           variante: 'foto',
