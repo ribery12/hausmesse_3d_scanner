@@ -363,14 +363,7 @@
       }
 
       .marke {
-        display: inline-block;
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 2px 10px;
-        border-radius: 999px;
-        color: #fff;
-        background: var(--akzent);
-        margin-right: 6px;
+        display: none;
       }
       .marke.laser {
         background: var(--laser);
@@ -410,19 +403,82 @@
         max-width: 55ch;
         font-size: 1.15rem;
       }
-      .github-karte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 26px 28px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); }
-      .github-karte h3 { margin-bottom: 4px; }
-      .github-knopf { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--tinte); padding: 12px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; }
-      .github-knopf:hover { background: var(--akzent); color: #fff; }
-      
+      .github-karte {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 28px;
+        padding: 26px 28px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .github-karte h3 {
+        margin-bottom: 4px;
+      }
+      .github-knopf {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        color: var(--tinte);
+        padding: 12px 22px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .github-knopf:hover {
+        background: var(--akzent);
+        color: #fff;
+      }
 
-      .ablauf { list-style: none; counter-reset: schritt; margin-top: 36px; max-width: 760px; }
-      .ablauf li { counter-increment: schritt; position: relative; padding: 0 0 32px 72px; }
-      .ablauf li::before { content: counter(schritt); position: absolute; left: 0; top: 0; width: 48px; height: 48px; border-radius: 50%; background: var(--akzent); color: #fff; font-weight: 800; font-size: 1.1rem; display: grid; place-items: center; }
-      .ablauf li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 56px; bottom: 8px; width: 2px; background: rgba(255,255,255,.25); }
-      .ablauf h3 { font-size: 1.2rem; margin-bottom: 4px; }
-      .ablauf p { color: #b9d0cd; }
-      .ablauf.laser li::before { background: var(--laser); }
+      .ablauf {
+        list-style: none;
+        counter-reset: schritt;
+        margin-top: 36px;
+        max-width: 760px;
+      }
+      .ablauf li {
+        counter-increment: schritt;
+        position: relative;
+        padding: 0 0 32px 72px;
+      }
+      .ablauf li::before {
+        content: counter(schritt);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--akzent);
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.1rem;
+        display: grid;
+        place-items: center;
+      }
+      .ablauf li:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 23px;
+        top: 56px;
+        bottom: 8px;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+      .ablauf h3 {
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+      .ablauf p {
+        color: #b9d0cd;
+      }
+      .ablauf.laser li::before {
+        background: var(--laser);
+      }
       footer {
         text-align: center;
         padding: 28px;
@@ -498,9 +554,7 @@
 
     <section id="varianten" style="padding-top: 0">
       <h2>Zwei Wege zum 3D-Modell</h2>
-      <p class="text">
-        Wir bieten zwei Scan-Varianten an
-      </p>
+      <p class="text">Wir bieten zwei Scan-Varianten an</p>
       <div class="karten">
         <div class="karte">
           <h3>Variante A: Photogrammetrie</h3>
@@ -544,35 +598,52 @@
 
         <!-- VARIANTE A -->
         <div id="tab-foto">
-          <!-- TEXT -->   
-        <p class="text">
-          Bei der Photogrammetrie berechnet eine Software aus vielen Fotos die Form eines Objekts.
-          Sie erkennt gleiche Punkte in verschiedenen Bildern und bestimmt daraus per Triangulation
-          ihre Position im Raum, ähnlich wie unsere zwei Augen Tiefe sehen.
-        </p>
+          <!-- TEXT -->
+          <p class="text">
+            Bei der Photogrammetrie berechnet eine Software aus vielen Fotos die
+            Form eines Objekts. Sie erkennt gleiche Punkte in verschiedenen
+            Bildern und bestimmt daraus per Triangulation ihre Position im Raum,
+            ähnlich wie unsere zwei Augen Tiefe sehen.
+          </p>
 
-        <ol class="ablauf">
-          <li>
-            <h3>Aufnehmen</h3>
-            <p>Das Objekt dreht sich auf dem Drehteller, die Kamera fotografiert es rundherum. Die Bilder überlappen sich stark, damit die Software gemeinsame Punkte findet.</p>
-          </li>
-          <li>
-            <h3>Zuordnen</h3>
-            <p>Das Programm RealityScan erkennt markante Punkte in jedem Bild und findet sie in den anderen Bildern wieder.</p>
-          </li>
-          <li>
-            <h3>Berechnen</h3>
-            <p>Aus den Zuordnungen entstehen die Kamerapositionen und eine Punktwolke, die die Form des Objekts zeigt.</p>
-          </li>
-          <li>
-            <h3>Modellieren</h3>
-            <p>Die Punkte werden zu einem Dreiecksnetz verbunden und mit den Farben der Fotos überzogen.</p>
-          </li>
-          <li>
-            <h3>Exportieren</h3>
-            <p>Das fertige Modell speichern wir als STL zum Drucken oder als GLB für die Anzeige auf dieser Seite.</p>
-          </li>
-        </ol>
+          <ol class="ablauf">
+            <li>
+              <h3>Aufnehmen</h3>
+              <p>
+                Das Objekt dreht sich auf dem Drehteller, die Kamera
+                fotografiert es rundherum. Die Bilder überlappen sich stark,
+                damit die Software gemeinsame Punkte findet.
+              </p>
+            </li>
+            <li>
+              <h3>Zuordnen</h3>
+              <p>
+                Das Programm RealityScan erkennt markante Punkte in jedem Bild
+                und findet sie in den anderen Bildern wieder.
+              </p>
+            </li>
+            <li>
+              <h3>Berechnen</h3>
+              <p>
+                Aus den Zuordnungen entstehen die Kamerapositionen und eine
+                Punktwolke, die die Form des Objekts zeigt.
+              </p>
+            </li>
+            <li>
+              <h3>Modellieren</h3>
+              <p>
+                Die Punkte werden zu einem Dreiecksnetz verbunden und mit den
+                Farben der Fotos überzogen.
+              </p>
+            </li>
+            <li>
+              <h3>Exportieren</h3>
+              <p>
+                Das fertige Modell speichern wir als STL zum Drucken oder als
+                GLB für die Anzeige auf dieser Seite.
+              </p>
+            </li>
+          </ol>
           <!---
             <div class="raster">
               <figure class="slot" data-datei="bilder/foto-aufbau-1.jpg">
@@ -610,10 +681,27 @@
           <div class="github-karte">
             <div>
               <h3>Der Code zum Projekt</h3>
-              <p class="text">Unsere komplette Pipeline findest du als Open Source auf GitHub.</p>
+              <p class="text">
+                Unsere komplette Pipeline findest du als Open Source auf GitHub.
+              </p>
             </div>
-            <a class="github-knopf" href="https://github.com/ribery12/hausmesse_3d_scanner.git" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <a
+              class="github-knopf"
+              href="https://github.com/ribery12/hausmesse_3d_scanner.git"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="22"
+                height="22"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                />
+              </svg>
               Auf GitHub ansehen
             </a>
           </div>
@@ -622,32 +710,51 @@
         <!-- VARIANTE B -->
         <div id="tab-laser" hidden>
           <!-- TEXT: an euren echten Laser-Aufbau anpassen -->
-        <p class="text">
-          Eine Laserlinie wird auf das Objekt projiziert und von der Kamera erkannt. 
-        </p>
+          <p class="text">
+            Eine Laserlinie wird auf das Objekt projiziert und von der Kamera
+            erkannt.
+          </p>
 
-        <ol class="ablauf">
-          <li>
-            <h3>Kalibrierung</h3>
-            <p>Die Kameraparameter, die Laserebene und die Drehachse müssen kalibriert und berechnet werden. Hierfür werden Bilder mit einem Schachbrett gemacht, das später von dem Programm erkannt wird</p>
-          </li>
-          <li>
-            <h3>Aufnehmen</h3>
-            <p>Das Objekt wird auf dem Drehteller aus verschiedenen Winkeln fotografiert. Die Laserlinie wird dabei auf das Objekt projiziert</p>
-          </li>
-          <li>
-            <h3>Berechnen</h3>
-            <p>Mithilfe der Kalibrierungsparameter werden in jedem Bild die 2D Pixel in den 3D Raumm berechnet</p>
-          </li>
-          <li>
-            <h3>Modellieren</h3>
-            <p>Mit der Drehtellerachse und dem bekannten Winkel wird jede Laserlinie zur richtigen Position gedreht. Danach wird aus der Punktwolke ein Mesh erzeugt.</p>
-          </li>
-          <li>
-            <h3>Exportieren</h3>
-            <p>Das fertige Modell speichern wir als PLY zum Drucken oder als GLB für die Anzeige auf dieser Seite.</p>
-          </li>
-        </ol>
+          <ol class="ablauf">
+            <li>
+              <h3>Kalibrierung</h3>
+              <p>
+                Die Kameraparameter, die Laserebene und die Drehachse müssen
+                kalibriert und berechnet werden. Hierfür werden Bilder mit einem
+                Schachbrett gemacht, das später von dem Programm erkannt wird
+              </p>
+            </li>
+            <li>
+              <h3>Aufnehmen</h3>
+              <p>
+                Das Objekt wird auf dem Drehteller aus verschiedenen Winkeln
+                fotografiert. Die Laserlinie wird dabei auf das Objekt
+                projiziert
+              </p>
+            </li>
+            <li>
+              <h3>Berechnen</h3>
+              <p>
+                Mithilfe der Kalibrierungsparameter werden in jedem Bild die 2D
+                Pixel in den 3D Raumm berechnet
+              </p>
+            </li>
+            <li>
+              <h3>Modellieren</h3>
+              <p>
+                Mit der Drehtellerachse und dem bekannten Winkel wird jede
+                Laserlinie zur richtigen Position gedreht. Danach wird aus der
+                Punktwolke ein Mesh erzeugt.
+              </p>
+            </li>
+            <li>
+              <h3>Exportieren</h3>
+              <p>
+                Das fertige Modell speichern wir als PLY zum Drucken oder als
+                GLB für die Anzeige auf dieser Seite.
+              </p>
+            </li>
+          </ol>
           <!---  
     <div class="raster">
       <figure class="slot" data-datei="bilder/laser-aufbau-1.jpg"><img src="bilder/laser-aufbau-1.jpg" alt="Aufbau Laserscan"><figcaption>Der Aufbau</figcaption></figure>
@@ -664,16 +771,39 @@
             <li>3D-Modell</li>
           </ul>
         --->
-          <figure class="slot breit" data-datei="bilder/pipeline_türkis_laser.svg">
-            <img src="bilder/pipeline_türkis_laser.svg" alt="Pipeline Laserscan" />
+          <figure
+            class="slot breit"
+            data-datei="bilder/pipeline_türkis_laser.svg"
+          >
+            <img
+              src="bilder/pipeline_türkis_laser.svg"
+              alt="Pipeline Laserscan"
+            />
           </figure>
           <div class="github-karte">
             <div>
               <h3>Der Code zum Projekt</h3>
-              <p class="text">Unsere komplette Pipeline findest du als Open Source auf GitHub.</p>
+              <p class="text">
+                Unsere komplette Pipeline findest du als Open Source auf GitHub.
+              </p>
             </div>
-            <a class="github-knopf" href="https://github.com/ribery12/hausmesse_3d_scanner.git" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            <a
+              class="github-knopf"
+              href="https://github.com/ribery12/hausmesse_3d_scanner.git"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                width="22"
+                height="22"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                />
+              </svg>
               Auf GitHub ansehen
             </a>
           </div>
@@ -688,11 +818,6 @@
         Mit der Maus ziehen zum Drehen, mit dem Mausrad zoomen. Auf dem Handy
         mit einem Finger drehen und mit zwei Fingern zoomen.
       </p>
-      <div class="filter" id="filter">
-        <button aria-pressed="true" data-f="alle">Alle</button>
-        <button aria-pressed="false" data-f="foto">Photogrammetrie</button>
-        <button aria-pressed="false" data-f="laser">Laserscan</button>
-      </div>
       <div class="raster modelle" id="galerie"></div>
     </section>
 
