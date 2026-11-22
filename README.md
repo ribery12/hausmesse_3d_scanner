@@ -367,7 +367,7 @@ Laserscan: Das Modell öffnet sich danach automatisch in einem Open3D-Fenster. R
 
 ---
 
-## 10. Wie es funktioniert
+## 10. Funktionsweise
 
 ### Raspberry Pi
 
