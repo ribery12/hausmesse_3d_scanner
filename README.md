@@ -34,7 +34,7 @@ Besucher wählen am Touch-Display zwischen zwei Verfahren:
 ```mermaid
 flowchart LR
     subgraph Pi["Raspberry Pi 5"]
-        GUI["raspi_gui.py<br/>Touch-Display"] --> SCAN["Scan-Skripte<br/>Motor, Kamera, Laser"]
+        GUI["raspi_gui.py<br/>Display"] --> SCAN["Scan-Skripte<br/>Motor, Kamera, Laser"]
         SCAN --> SEND["Fotos senden<br/>TCP 5050"]
     end
     subgraph PC["PC (Windows)"]
@@ -48,7 +48,7 @@ flowchart LR
 
 **Ablauf eines Scans:**
 
-1. Besucher drückt am Display **SCAN START**, wählt die Scan-Art und den Winkelabstand (1–10°).
+1. Besucher klicken per Maus am Display **SCAN START**, wählt die Scan-Art und den Winkelabstand (1–10°).
 2. Der Pi löscht alte Fotos und startet das passende Scan-Skript: Foto bei 0°, dann immer *drehen → 0,5 s warten → Foto*, bis 360° erreicht sind.
 3. Der Pi schickt alle Fotos per TCP an `pc_receiver.py` auf dem PC.
 4. Der PC speichert die Fotos in `scans/scan_<Datum_Uhrzeit>/` und startet die passende Pipeline.
@@ -77,12 +77,10 @@ final_everything/
 │   ├── calibrate_turntable_axis.py   Drehachsen-Kalibrierung
 │   ├── merge_scans.py                Extra-Werkzeug: zwei Scans desselben Objekts zusammenfügen
 │   ├── *.npz                         Unsere Kalibrierdaten (gehören in calibration/, siehe Kap. 6)
-│   └── stepmotor_two_lasers.py       ⚠ VERALTET (falsche Pins/Auflösung) – nicht verwenden
 │
 ├── RealityScan Pipelines/          → kommt auf den PC (V:\Hausmesse\PipelineV5\)
 │   ├── run_pipeline_v5.ps1           RealityScan per Kommandozeile + Blender starten
 │   ├── setup_turntable.py            Blender-Skript: Modell zentrieren, Kamera/Licht, 360°-Animation
-│   └── pc_listener.ps1               ⚠ VERALTET (alter SSH/SCP-Weg) – ersetzt durch pc_receiver.py
 │
 └── scans/                          Ausgabeordner (wird automatisch befüllt)
 ```
