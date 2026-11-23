@@ -97,7 +97,7 @@ final_everything/
 | Raspberry Pi Camera Module 3 | Auflösung 4608 × 2592, Autofokus |
 | Joy-IT 3,5"-Touchdisplay | GUI ist auf ca. 480 × 320 Pixel ausgelegt. |
 | Schrittmotor 28BYJ-48 + Treiberboard ULN2003 | 5 V, 4 Eingangspins |
-| 2 × roter Linienlaser | 650nm, 5mW, Laserklasse 1 |
+| 2 × roter Linienlaser | 3V Betriebsspannung, 650nm, 5mW, Laserklasse 1 |
 | 2 × Transistor (S8050) + Basiswiderstand (1 Kiloohm) | Schaltet je einen Laser, da ein GPIO-Pin nicht genug Strom liefert. |
 | Drehteller mit selbst konstruiertem Zahnkranz (Innenverzahnung) | Angetrieben vom Motor über ein Zahnrad. |
 | Netzteile | Pi 5 (USB-C, 5 V / 5 A empfohlen) |
@@ -126,23 +126,15 @@ final_everything/
 
 ---
 
-## 4. Netzwerk
+## 4. Setup
 
-Pi und PC sind direkt per Netzwerkkabel verbunden, mit statischen IPs:
-
+Pi und PC ins selbe WLAN bringen. Die IP des PCs muss in raspi_gui.py auf dem Raspberry PI hinterlegt werden.
+Bspw.:
 | Gerät | IP | Einstellung |
 |---|---|---|
 | PC | `10.0.0.1/24` | `PC_HOST` in `raspi_gui.py` |
 | Raspberry Pi | `10.0.0.2/24` | nur für SSH/SCP nötig (Kalibrierfotos holen) |
 
-**Pi (Raspberry Pi OS Bookworm, NetworkManager):**
-```bash
-nmcli con show                                   # Name der Kabelverbindung herausfinden
-sudo nmcli con mod "Wired connection 1" ipv4.method manual ipv4.addresses 10.0.0.2/24
-sudo nmcli con up "Wired connection 1"
-```
-
-**PC (Windows):** Netzwerkadapter → IPv4 manuell → `10.0.0.1`, Maske `255.255.255.0`, kein Gateway.
 
 **Windows-Firewall** für den Empfänger öffnen (PowerShell als Administrator):
 ```powershell
