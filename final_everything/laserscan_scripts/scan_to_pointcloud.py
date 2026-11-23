@@ -115,6 +115,7 @@ def extract_subpixel_line(bgr_img: np.ndarray, mask: np.ndarray,
     height, width = mask.shape
     row_has_any = mask.any(axis=1)
     points = []
+    max_width = 25
 
     for y in np.nonzero(row_has_any)[0]:
         row_mask = mask[y] > 0
@@ -127,8 +128,10 @@ def extract_subpixel_line(bgr_img: np.ndarray, mask: np.ndarray,
             starts = np.r_[0, starts]
         if row_mask[-1]:
             ends = np.r_[ends, width]
-
+        # in extract_subpixel_line, in der Schleife über die Segmente:
         for s, e in zip(starts, ends):
+            if (e - s) > max_width:      # Segment zu breit -> überbelichtet/Reflex, ignorieren
+                continue
             segment_vals = row_vals[s:e]
             weight = float(segment_vals.sum())
             if weight > min_brightness:
@@ -372,7 +375,12 @@ def main():
 
     merged = np.vstack(all_points)
     print(f"\nGesamtzahl 3D-Punkte (vor Filterung): {len(merged)}")
-
+    n = axis_dir / np.linalg.norm(axis_dir)
+    rel = merged - axis_point
+    h = rel @ n                                  # Höhe entlang der Achse
+    r = np.linalg.norm(rel - np.outer(h, n), axis=1)   # Abstand zur Achse
+    print(f"Höhe:   min {h.min():.1f}  max {h.max():.1f}  (mm)")
+    print(f"Radius: min {r.min():.1f}  max {r.max():.1f}  (mm)")
     if args.max_radius is not None or args.min_height is not None or args.max_height is not None:
         # Da die Punkte bereits zurueckrotiert sind, aber Radius/Hoehe relativ zur Achse
         # rotationsinvariant sind, kann der Filter direkt auf das Endergebnis angewendet werden.
