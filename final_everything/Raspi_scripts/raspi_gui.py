@@ -44,7 +44,7 @@ import calib_hardware as hw
 # Einstellungen -> hier anpassen
 # ---------------------------------------------------------------------------
 
-PC_HOST = "10.0.0.1"      # <-- IP des (neuen) Rechners, auf dem pc_receiver.py läuft
+PC_HOST = "192.168.178.148"      # <-- IP des (neuen) Rechners, auf dem pc_receiver.py läuft
 PC_PORT = 5050            # <-- Muss zu PORT in pc_receiver.py passen
 
 # Scan-Skripte auf dem Raspi
@@ -61,7 +61,7 @@ PHOTOS_PER_POSITION = {"reality": 1, "laser": 2, "both": 3}
 MIN_DEG, MAX_DEG, DEFAULT_DEG = 1, 10, 5
 
 BG = "#111111"
-FONT = "Helvetica"
+FONT = "DejaVu Sans"
 GREEN = "#2e9e4f"
 GREY = "#555555"
 RED = "#c0392b"
@@ -128,7 +128,8 @@ class App:
         self.hw_active = False      # sind Motor-/Laser-Pins gerade belegt?
         self.camera_error = None    # None = Vorschau läuft, sonst Fehlertext
         self.controls = []          # Knöpfe, die während einer Aufnahme gesperrt werden
-        root.attributes("-fullscreen", True)
+        root.overrideredirect(True)
+        root.geometry("480x320+0+0")
         root.configure(bg=BG)
         self.container = tk.Frame(root, bg=BG)
         self.container.pack(fill="both", expand=True)
