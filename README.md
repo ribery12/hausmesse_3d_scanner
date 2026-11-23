@@ -9,7 +9,7 @@ Besucher wählen am Touch-Display zwischen drei Verfahren:
 | Verfahren | Prinzip | Ergebnis |
 |---|---|---|
 | **RealityScan** (Photogrammetrie) | Normale Fotos aus vielen Winkeln, RealityScan rekonstruiert daraus das Modell | Texturiertes Modell, Präsentation als drehende Szene in Blender |
-| **Laserscan** (Lasertriangulation) | Zwei rote Linienlaser zeichnen eine Linie auf das Objekt, aus deren Lage im Bild wird die 3D-Form berechnet | Punktwolke → Mesh (`model.stl`), Vorschau im Open3D-Fenster |
+| **Laserscan** (Lasertriangulation) | Zwei rote Linienlaser zeichnen eine Linie auf das Objekt, aus deren Lage im Bild wird die 3D-Form berechnet | Punktwolke → Mesh (`model.stl`), Vorschau in Blender |
 | **Beides** | Erst Laserscan, dann RealityScan | beide Ergebnisse |
 
 ## Inhalt
@@ -247,7 +247,7 @@ Für jede Brettposition:
 3. Laser **AN** → **FOTO** (landet in `mit_laser/`).
 4. Brett zur nächsten Position bewegen (anderer Abstand, andere Neigung).
 
-Die Fotos werden pro Ordner durchnummeriert (`foto_001.jpg`, …). Damit die Paare zusammenpassen, immer *aus → an* einhalten und das Brett zwischen den beiden Fotos nicht bewegen. Mindestens 3 Paare, besser 10+ (wir hatten 13).
+Die Fotos werden pro Ordner durchnummeriert (`foto_001.jpg`, …). Damit die Paare zusammenpassen, immer *aus → an* einhalten und das Brett zwischen den beiden Fotos nicht bewegen. Mindestens 3 Paare, besser 10+ (wir hatten 13-16).
 
 **Drehteller** (`/home/hausmesse/turntablecalibration/`):
 - Schachbrett fest auf den Teller legen bzw. kleben, ca. 60° schräg zur Kamera, sodass es in allen Fotos sichtbar ist.
@@ -292,7 +292,6 @@ python calibrate_turntable_axis.py --images-dir kalibfotos\turntablecalibration 
 
 Die Skripte listen die Fehler **pro Bild** auf und markieren Ausreißer. Diese Bilder aus dem Ordner entfernen und das Skript erneut laufen lassen, das verbessert das Ergebnis oft deutlich.
 
-> Die Werte oben stammen noch aus einer früheren Kalibrierung und sollten nach der nächsten Kalibrierung aktualisiert werden.
 
 ---
 
