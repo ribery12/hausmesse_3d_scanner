@@ -7,7 +7,7 @@ Besucher wählen am Touch-Display zwischen zwei Verfahren:
 | Verfahren | Prinzip | Ergebnis |
 |---|---|---|
 | **RealityScan** (Photogrammetrie) | Normale Fotos aus vielen Winkeln, RealityScan rekonstruiert daraus das Modell | Texturiertes Modell, Präsentation als drehende Szene in Blender |
-| **Laserscan** (Lasertriangulation) | Zwei rote Linienlaser zeichnen eine Linie auf das Objekt, aus deren Lage im Bild wird die 3D-Form berechnet | Punktwolke → Mesh (`model.stl`), Vorschau in Open3D |
+| **Laserscan** (Lasertriangulation) | Zwei rote Linienlaser zeichnen eine Linie auf das Objekt, aus deren Lage im Bild wird die 3D-Form berechnet | Punktwolke → Mesh (`model.stl`), Vorschau in Blender |
 | **Beides** | Erst Laserscan, dann RealityScan | beide Ergebnisse |
 
 ---
@@ -72,7 +72,7 @@ final_everything/
 │   ├── pc_pipeline_two_lasers.py     Laser-Pipeline: 2× Punktwolke → zusammenfügen → Mesh
 │   ├── scan_to_pointcloud.py         Laserfotos → 3D-Punktwolke
 │   ├── 05_pointcloud_to_mesh.py      Punktwolke → Dreiecksnetz (Poisson)
-│   ├── calibrate_camera_with_pictureerror.py   Kamerakalibrierung
+│   ├── calibrate_camera_with_pictureerror.py   Kamerakalibrierung, gibt ebenfalls den Fehler pro Bild an
 │   ├── calibrate_laser_plane.py      Laserebenen-Kalibrierung
 │   ├── calibrate_turntable_axis.py   Drehachsen-Kalibrierung
 │   ├── merge_scans.py                Extra-Werkzeug: zwei Scans desselben Objekts zusammenfügen
@@ -95,14 +95,14 @@ final_everything/
 |---|---|
 | Raspberry Pi 5 | Pi 5 braucht `rpi-lgpio` statt `RPi.GPIO` (siehe Kap. 5) |
 | Raspberry Pi Camera Module 3 | Auflösung 4608 × 2592, Autofokus |
-| 3,5"-Touchdisplay | GUI ist auf ca. 480 × 320 Pixel ausgelegt. TODO: genaues Modell eintragen |
-| Schrittmotor 28BYJ-48 + Treiberboard ULN2003 | 5 V |
-| 2 × roter Linienlaser | TODO: Typ, Leistung, Betriebsspannung eintragen |
-| 2 × Transistor + Basiswiderstand | Schaltet je einen Laser, da ein GPIO-Pin nicht genug Strom liefert. TODO: verwendeten Typ eintragen |
-| Drehteller mit selbst konstruiertem Zahnkranz (Innenverzahnung) | Angetrieben vom Motor über ein LEGO-Zahnrad. TODO: STL/CAD-Dateien ins Repo legen |
-| Netzteile | Pi 5 (USB-C, 5 V / 5 A empfohlen), Motor/Laser. TODO |
+| Joy-IT 3,5"-Touchdisplay | GUI ist auf ca. 480 × 320 Pixel ausgelegt. |
+| Schrittmotor 28BYJ-48 + Treiberboard ULN2003 | 5 V, 4 Eingangspins |
+| 2 × roter Linienlaser | 650nm, 5mW, Laserklasse 1 |
+| 2 × Transistor (S8050) + Basiswiderstand (1 Kiloohm) | Schaltet je einen Laser, da ein GPIO-Pin nicht genug Strom liefert. |
+| Drehteller mit selbst konstruiertem Zahnkranz (Innenverzahnung) | Angetrieben vom Motor über ein Zahnrad. |
+| Netzteile | Pi 5 (USB-C, 5 V / 5 A empfohlen) |
 | Netzwerkkabel | Direktverbindung Pi ↔ PC |
-| Schachbrett zur Kalibrierung | Flach und starr (aufkleben, z. B. auf Holz/Alu). In unseren Beispielen 7 × 5 innere Ecken, 20 mm Feldgröße. TODO: prüfen |
+| Schachbrett zur Kalibrierung | Flach und starr (aufkleben, z. B. auf Holz/Alu). In unseren Beispielen 9 × 6 innere Ecken, 24.285 mm Feldgröße. Offizielles Board von [OpenCV](https://github.com/kyle-bersani/opencv-examples/blob/master/CalibrationByChessboard/chessboard-to-print.pdf) |
 | PC mit Windows | Für RealityScan und Blender; die Laser-Pipeline läuft mit Python auch auf anderen Systemen |
 
 ### Verkabelung (BCM-Nummerierung = GPIO-Nummer, nicht Pin-Nummer)
@@ -115,7 +115,6 @@ final_everything/
 | Motor IN4 | GPIO 13 | ULN2003 IN4 |
 | Laser 1 | GPIO 16 | Basis Transistor 1 (über Widerstand), HIGH = Laser an |
 | Laser 2 | GPIO 20 | Basis Transistor 2 (über Widerstand), HIGH = Laser an |
-| Masse | GND | gemeinsame Masse von Pi, ULN2003 und Laser-Stromkreis |
 
 > Die Pins sind in `calib_hardware.py`, `stepmotor_with_new_cam.py`, `stepmotor_two_lasers.py` und `turntable_calibrate.py` jeweils fest eingetragen. Bei Änderungen **alle vier** Dateien anpassen.
 
