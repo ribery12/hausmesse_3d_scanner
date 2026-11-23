@@ -43,7 +43,7 @@ CALIB = BASE / "calibration"
 # --align-to-z ist wichtig: das Mesh-Skript erwartet die Drehachse als Z-Achse!
 # Beide Laser bekommen dieselben Optionen, damit ihre Punktwolken im selben
 # Koordinatensystem landen und sich sauber zusammenfuegen lassen.
-EXTRA_POINTCLOUD_ARGS = ["--align-to-z", "--min-height", "1", "--max-radius","112"]
+EXTRA_POINTCLOUD_ARGS = ["--align-to-z", "--max-radius", "112"]
 
 # Nach dem Mesh das Ergebnis in einem Fenster zeigen? Das Fenster oeffnet sich in
 # einem eigenen Prozess, die Pipeline wartet also nicht darauf (der Raspi bekommt sein "OK").
@@ -98,21 +98,11 @@ def main():
             sys.exit(f"Fehler: {ply} wurde nicht erstellt.")
         plys.append(ply)
 
-    # Schritt 3: beide Punktwolken untereinander in eine Liste schreiben
-    a = o3d.io.read_point_cloud(str(plys[0]))
-    b = o3d.io.read_point_cloud(str(plys[1]))
-    b.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=5, max_nn=30))
-    a.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=5, max_nn=30))
-
-    # Suchabstand 3 mm: nur kleine Verschiebungen werden korrigiert
-    icp = o3d.pipelines.registration.registration_icp(
-        b, a, 3.0, np.eye(4),
-        o3d.pipelines.registration.TransformationEstimationPointToPlane())
-    print(f"ICP: fitness={icp.fitness:.2f}, Fehler={icp.inlier_rmse:.2f} mm")
-    print(icp.transformation[:3, 3], "<- Verschiebung in mm")
-    b.transform(icp.transformation)
-
-    merged = np.vstack([np.asarray(a.points), np.asarray(b.points)])
+    # Beide Punktwolken untereinander in eine Liste schreiben
+    merged = np.vstack([load_ply_points(p) for p in plys])
+    merged_ply = scan_dir / "pointcloud.ply"
+    save_ply_points(merged, merged_ply)
+    print(f"Zusammengefuegt: {len(merged)} Punkte -> {merged_ply}")
 
     # Schritt 4: Mesh. Das Mesh-Skript sucht "pointcloud.ply" im aktuellen
     # Ordner - deshalb wird es mit cwd=scan_dir gestartet, dann liegen auch
