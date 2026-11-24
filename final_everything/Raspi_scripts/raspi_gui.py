@@ -44,7 +44,7 @@ import calib_hardware as hw
 # Einstellungen -> hier anpassen
 # ---------------------------------------------------------------------------
 
-PC_HOST = "192.168.178.148"      # <-- IP des (neuen) Rechners, auf dem pc_receiver.py läuft
+PC_HOST = "10.0.0.1"      # <-- IP des (neuen) Rechners, auf dem pc_receiver.py läuft
 PC_PORT = 5050            # <-- Muss zu PORT in pc_receiver.py passen
 
 # Scan-Skripte auf dem Raspi
